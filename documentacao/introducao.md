@@ -96,3 +96,76 @@ Não foram registrados resultados de tentativas automatizadas nem descoberta de 
 - Bloqueio temporário após múltiplas falhas.
 - Monitoramento dos registros de autenticação.
 - Restrição de acesso ao serviço FTP.
+
+
+
+
+
+## Acesso ao DVWA e análise do formulário de autenticação
+
+### 1. Acesso à aplicação
+
+Primeiramente, foi acessada a aplicação DVWA (Damn Vulnerable Web Application) por meio do navegador Firefox, utilizando o endereço IP da máquina Metasploitable 2.
+
+Na tela inicial, foi solicitado um nome de usuário e uma senha. Para acessar a aplicação, foram utilizadas as credenciais padrão:
+
+- Usuário: `admin`
+- Senha: `password`
+
+Após informar os dados, o acesso foi autorizado e o painel principal do DVWA foi carregado.
+
+### 2. Acesso à funcionalidade Brute Force
+
+Depois de entrar na aplicação, foi localizada, no menu lateral, a opção **Brute Force**.
+
+Essa funcionalidade apresenta um formulário de autenticação que permite estudar como uma aplicação web recebe e verifica informações de login.
+
+Ao acessar a página, foram identificados dois campos:
+- Username: campo destinado ao nome de usuário.
+- Password: campo destinado à senha.
+
+Foi realizada uma tentativa manual utilizando informações incorretas:
+- Usuário: `teste`
+- Senha: `teste123`
+
+A aplicação apresentou uma mensagem informando que as credenciais estavam incorretas. Isso demonstrou que o formulário estava recebendo os dados e rejeitando a tentativa de autenticação.
+
+### 3. Análise da segurança da aplicação
+
+Também foi acessada a opção **DVWA Security**, responsável por controlar o nível de segurança utilizado nos exercícios da aplicação.
+
+Inicialmente, foi identificado o nível High. Posteriormente, o nível foi alterado para Low, permitindo observar o formulário em uma configuração com menos mecanismos de proteção.
+
+Mesmo após a alteração, a tentativa manual com credenciais incorretas continuou sendo rejeitada.
+
+### 4. Inspeção das requisições HTTP
+
+Para compreender como as informações preenchidas no formulário são enviadas ao servidor, foram abertas as ferramentas de desenvolvedor do Firefox.
+
+Na aba **Network (Rede)**, foi possível acompanhar as requisições HTTP realizadas pelo navegador.
+
+Primeiro, foi feita uma tentativa com credenciais incorretas na tela de login inicial do DVWA. Nessa ocasião, a requisição correspondente apareceu na lista e pôde ser identificada.
+
+Depois, o mesmo procedimento foi tentado na página Brute Force. Entretanto, a requisição específica desse formulário não apareceu na lista durante a análise.
+
+### 5. Resultado da atividade
+
+Até o momento, foram realizados os seguintes procedimentos:
+
+- Acesso à aplicação DVWA.
+- Autenticação no painel principal.
+- Localização e acesso ao formulário Brute Force.
+- Teste manual com credenciais inválidas.
+- Identificação e alteração do nível de segurança.
+- Captura de uma requisição HTTP do login inicial.
+- Tentativa de captura da requisição do formulário Brute Force, ainda sem sucesso.
+
+**Pendência:** concluir a análise da requisição HTTP do formulário Brute Force e realizar a demonstração automatizada prevista no desafio.
+
+6. Conclusão
+
+A atividade permitiu conhecer a estrutura de autenticação do DVWA, compreender o funcionamento básico de formulários de login e observar como o navegador registra as comunicações HTTP com o servidor.
+
+Também foi possível identificar a diferença entre acessar a aplicação, utilizar seu formulário de autenticação e analisar as requisições geradas durante esses processos.
+
+A etapa de automação ainda não foi concluída.
