@@ -169,3 +169,85 @@ A atividade permitiu conhecer a estrutura de autenticação do DVWA, compreender
 Também foi possível identificar a diferença entre acessar a aplicação, utilizar seu formulário de autenticação e analisar as requisições geradas durante esses processos.
 
 A etapa de automação ainda não foi concluída.
+
+
+
+# Simulação de Password Spraying e Enumeração SMB
+
+## 1. Preparação das listas
+
+Foram criados dois arquivos no Kali Linux para a simulação:
+
+**Lista de usuários — `smb_users.txt`:**
+
+```bash
+echo -e "user\nmsfadmin\nservice" > smb_users.txt
+```
+
+**Lista de senhas — `senhas_spray.txt`:**
+
+```bash
+echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
+```
+
+## 2. Enumeração SMB com Enum4linux
+
+Foi utilizada a ferramenta Enum4linux para identificar informações do serviço SMB da máquina Metasploitable 2.
+
+```bash
+enum4linux -a 192.168.191.4 | tee enum4_output.txt
+```
+
+**Resultados encontrados:**
+
+- Servidor: METASPLOITABLE.
+- Grupo de trabalho: WORKGROUP.
+- Serviço: Samba 3.0.20-Debian.
+- 34 contas de usuários identificadas, incluindo `user`, `msfadmin`, `service`, `root` e `ftp`.
+- Compartilhamentos encontrados: `print$`, `tmp`, `opt`, `IPC$` e `ADMIN$`.
+- Sessão anônima permitida.
+- Complexidade de senhas desabilitada.
+- Compartilhamento `tmp` permitiu listagem.
+
+A enumeração revelou informações importantes sobre usuários, grupos, compartilhamentos e configurações de segurança do servidor.
+
+## 3. Simulação de Password Spraying com Medusa
+
+Foi utilizada a ferramenta Medusa, com o módulo `smbnt`, para testar a autenticação SMB no ambiente de laboratório.
+
+Na primeira tentativa, foi utilizado um endereço IP incorreto, resultando em falha de conexão. Após identificar o IP correto da Metasploitable 2 (`192.168.191.4
+User: msfadmin
+Password: msfadmin
+SUCCESS (ADMIN$ - Access Allowed)
+
+O resultado confirmou uma combinação válida de credenciais e acesso permitido ao compartilhamento administrativo ADMIN$.
+
+4. Verificação com SMBClient
+
+Após a identificação das credenciais, foi utilizado o SMBClient para consultar os compartilhamentos disponíveis:
+
+smbclient -L //192.168.191.4 -U msfadmin
+
+Foram identificados os compartilhamentos print$, tmp, opt, IPC$, ADMIN$ e msfadmin, além do grupo de trabalho WORKGROUP.
+
+5. Medidas de prevenção
+
+Utilizar senhas fortes e exclusivas.
+
+Implementar bloqueio temporário após tentativas malsucedidas.
+
+Monitorar eventos de autenticação.
+
+Restringir acessos anônimos e compartilhamentos administrativos.
+
+Desabilitar protocolos SMB antigos e inseguros.
+
+Manter os serviços atualizados.
+
+6. Conclusão
+
+A atividade demonstrou riscos relacionados à exposição de informações SMB e à utilização de credenciais fracas.
+
+Com as ferramentas Enum4linux, Medusa e SMBClient, foi possível enumerar usuários e compartilhamentos, identificar fragilidades na política de senhas e demonstrar uma autenticação válida no ambiente virtualizado.
+
+Todos os testes foram realizados no laboratório composto por Kali Linux e Metasploitable 2.
