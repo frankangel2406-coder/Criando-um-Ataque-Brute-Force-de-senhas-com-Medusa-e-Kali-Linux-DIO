@@ -251,3 +251,11 @@ A atividade demonstrou riscos relacionados à exposição de informações SMB e
 Com as ferramentas Enum4linux, Medusa e SMBClient, foi possível enumerar usuários e compartilhamentos, identificar fragilidades na política de senhas e demonstrar uma autenticação válida no ambiente virtualizado.
 
 Todos os testes foram realizados no laboratório composto por Kali Linux e Metasploitable 2.
+
+
+
+### Limitações e dificuldades encontradas
+
+Durante a execução do projeto, algumas etapas apresentaram dificuldades técnicas que impediram a conclusão da demonstração prática. Ainda assim, foram realizados testes de conectividade, reconhecimento dos serviços e estudos sobre as ferramentas envolvidas.
+
+Os cenários não concluídos integralmente foram registrados como limitações do laboratório, sem apresentar resultados não obtidos. A experiência permitiu compreender melhor o funcionamento dos ataques simulados e suas possíveis medidas de prevenção.
